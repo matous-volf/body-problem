@@ -1,6 +1,6 @@
-use web_sys::{FocusEvent, HtmlInputElement, InputEvent};
 use web_sys::wasm_bindgen::JsCast;
-use yew::{Callback, function_component, Html, html, Properties};
+use web_sys::{FocusEvent, HtmlInputElement, InputEvent};
+use yew::{function_component, html, Callback, Html, Properties};
 
 use crate::components::button::Button;
 use crate::models::rendered_body::RenderedBody;

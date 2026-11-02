@@ -1,5 +1,5 @@
 use web_sys::MouseEvent;
-use yew::{Callback, function_component, Html, html, classes, Properties, Classes};
+use yew::{classes, function_component, html, Callback, Classes, Html, Properties};
 
 #[derive(PartialEq, Properties)]
 pub struct ButtonProps {

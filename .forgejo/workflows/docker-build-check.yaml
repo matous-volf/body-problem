@@ -1,0 +1,28 @@
+---
+name: Docker build check
+on: # yamllint disable-line rule:truthy
+  pull_request:
+    types: [opened, reopened, synchronize]
+permissions: {}
+jobs:
+  check:
+    name: Docker build check
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        compose_file:
+          - ./body_problem_web_app/docker-compose-dev.yaml
+          - ./body_problem_web_app/docker-compose-prod.yaml
+    steps:
+      - name: Code checkout
+        uses: https://github.com/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Check
+        uses: https://codeberg.org/matous-volf/action-docker-build-check@1745ffe2f9ef065bfef0892931ba7c121ee3cc3d # v5.0.0
+        with:
+          compose_file: ${{ matrix.compose_file }}

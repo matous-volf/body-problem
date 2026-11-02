@@ -1,9 +1,9 @@
-use futures::{FutureExt, SinkExt, StreamExt};
 use futures::stream::FusedStream;
+use futures::{FutureExt, SinkExt, StreamExt};
 use web_time::{Duration, Instant};
 use yew_agent::prelude::{reactor, ReactorScope};
 
-use body_problem::{Body, simulate};
+use body_problem::{simulate, Body};
 use serde::{Deserialize, Serialize};
 
 const TARGET_FPS: f64 = 50f64;
@@ -17,7 +17,10 @@ pub struct SimulationReactorInstruction {
 
 impl SimulationReactorInstruction {
     pub fn new(state: Option<SimulationState>, time_to_reality_ratio: f64) -> Self {
-        Self { state, time_to_reality_ratio }
+        Self {
+            state,
+            time_to_reality_ratio,
+        }
     }
 }
 
@@ -29,7 +32,10 @@ pub struct SimulationState {
 
 impl SimulationState {
     pub fn new(bodies: Vec<Body>, duration_elapsed_total: Duration) -> Self {
-        Self { bodies, duration_elapsed_total }
+        Self {
+            bodies,
+            duration_elapsed_total,
+        }
     }
 }
 
@@ -39,7 +45,7 @@ pub async fn simulation_reactor(
     - None => Stop the simulation.
     - Some => Set the bodies (if Some) and the speed (always).
     */
-    mut scope: ReactorScope<Option<SimulationReactorInstruction>, Option<SimulationState>>
+    mut scope: ReactorScope<Option<SimulationReactorInstruction>, Option<SimulationState>>,
 ) {
     let mut state = None;
     let mut steps_per_result = ((1f64 / TARGET_FPS) / STEP) as u64;
@@ -52,7 +58,8 @@ pub async fn simulation_reactor(
         if let Some(instruction) = scope.next().await {
             if let Some(instruction) = instruction {
                 state = instruction.state;
-                steps_per_result = (((1f64 / TARGET_FPS) / STEP) * instruction.time_to_reality_ratio) as u64;
+                steps_per_result =
+                    (((1f64 / TARGET_FPS) / STEP) * instruction.time_to_reality_ratio) as u64;
             }
             break;
         }
@@ -63,21 +70,27 @@ pub async fn simulation_reactor(
 
     loop {
         // For some reason, it is required to always sleep for some time in order for the agent to work.
-        async_std::task::sleep(Duration::from_millis((1000f64 / TARGET_FPS) as u64).checked_sub(taken_duration).unwrap_or(Duration::from_nanos(1))).await;
+        async_std::task::sleep(
+            Duration::from_millis((1000f64 / TARGET_FPS) as u64)
+                .checked_sub(taken_duration)
+                .unwrap_or(Duration::from_nanos(1)),
+        )
+        .await;
 
         let start = Instant::now();
 
-        if let Some(Some(instruction)) = futures::future::poll_fn(|cx| scope.poll_next_unpin(cx)).now_or_never() {
+        if let Some(Some(instruction)) =
+            futures::future::poll_fn(|cx| scope.poll_next_unpin(cx)).now_or_never()
+        {
             match instruction {
                 Some(instruction) => {
                     if instruction.state.is_some() {
                         state = instruction.state;
                     }
-                    steps_per_result = (((1f64 / TARGET_FPS) / STEP) * instruction.time_to_reality_ratio) as u64;
+                    steps_per_result =
+                        (((1f64 / TARGET_FPS) / STEP) * instruction.time_to_reality_ratio) as u64;
                 }
-                None => {
-                    state = None
-                }
+                None => state = None,
             }
         }
 

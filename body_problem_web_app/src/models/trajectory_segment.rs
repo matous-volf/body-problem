@@ -9,6 +9,9 @@ pub(crate) struct TrajectorySegment {
 
 impl TrajectorySegment {
     pub fn new(positions: Vec<Vector2<f64>>, recorded_after: Duration) -> Self {
-        Self { positions, recorded_after }
+        Self {
+            positions,
+            recorded_after,
+        }
     }
 }

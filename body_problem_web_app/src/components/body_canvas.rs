@@ -1,7 +1,10 @@
 use std::f64::consts::PI;
 
 use web_sys::HtmlCanvasElement;
-use yew::{function_component, Html, html, Properties, use_context, use_effect_with, use_node_ref, use_state};
+use yew::{
+    function_component, html, use_context, use_effect_with, use_node_ref, use_state, Html,
+    Properties,
+};
 
 use crate::models::rendered_body::RenderedBody;
 use crate::models::settings::Settings;
@@ -22,18 +25,15 @@ pub fn body_canvas(props: &BodyCanvasProps) -> Html {
     {
         let context = context.clone();
         // on each change of the canvas (e.g. window resize)
-        use_effect_with(
-            canvas.clone(),
-            move |canvas| {
-                let mut resize_listener = None;
-                if let Some(canvas) = canvas {
-                    let canvas: HtmlCanvasElement = canvas.clone();
-                    resize_listener = Some(canvas.initialize_for_simulation(context, true));
-                }
+        use_effect_with(canvas.clone(), move |canvas| {
+            let mut resize_listener = None;
+            if let Some(canvas) = canvas {
+                let canvas: HtmlCanvasElement = canvas.clone();
+                resize_listener = Some(canvas.initialize_for_simulation(context, true));
+            }
 
-                move || drop(resize_listener)
-            },
-        );
+            move || drop(resize_listener)
+        });
     }
 
     if let (Some(context), Some(_)) = ((*context).clone(), canvas) {
@@ -41,14 +41,23 @@ pub fn body_canvas(props: &BodyCanvasProps) -> Html {
 
         // reversing for a more intuitive layer order
         for rendered_body in props.rendered_bodies.iter().rev() {
-            context.set_fill_style(&rendered_body.color.as_str().into());
+            context.set_fill_style_str(rendered_body.color.as_str());
             context.begin_path();
-            let circle_radius = settings.body_circle_radius * if settings.scale_body_circles_with_mass {
-                rendered_body.body.mass.cbrt()
-            } else {
-                1f64
-            };
-            context.arc(rendered_body.body.position.x, -rendered_body.body.position.y, circle_radius, 0f64, 2f64 * PI).unwrap();
+            let circle_radius = settings.body_circle_radius
+                * if settings.scale_body_circles_with_mass {
+                    rendered_body.body.mass.cbrt()
+                } else {
+                    1f64
+                };
+            context
+                .arc(
+                    rendered_body.body.position.x,
+                    -rendered_body.body.position.y,
+                    circle_radius,
+                    0f64,
+                    2f64 * PI,
+                )
+                .unwrap();
             context.fill();
             context.close_path();
         }
