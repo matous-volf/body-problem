@@ -9,10 +9,16 @@ pub struct EnergySumTableProps {
 
 #[function_component(EnergySumTable)]
 pub fn energy_sum_table(props: &EnergySumTableProps) -> Html {
-    let potential_energy_sum = props.rendered_bodies.iter()
-        .map(|rendered_body| rendered_body.potential_energy).sum::<f64>();
-    let kinetic_energy_sum = props.rendered_bodies.iter()
-        .map(|rendered_body| rendered_body.body.kinetic_energy()).sum::<f64>();
+    let potential_energy_sum = props
+        .rendered_bodies
+        .iter()
+        .map(|rendered_body| rendered_body.potential_energy)
+        .sum::<f64>();
+    let kinetic_energy_sum = props
+        .rendered_bodies
+        .iter()
+        .map(|rendered_body| rendered_body.body.kinetic_energy())
+        .sum::<f64>();
 
     html! {
         <div class="overflow-x-auto">

@@ -1,4 +1,4 @@
-use yew::{Callback, function_component, Html, html, Properties};
+use yew::{function_component, html, Callback, Html, Properties};
 
 use crate::components::body_table_row::BodyTableRow;
 use crate::components::button::Button;
@@ -33,7 +33,7 @@ pub fn body_table(props: &BodyTableProps) -> Html {
                             if props.edit_allowed { <th class="py-2 px-4">{"remove"}</th> }
                         </tr>
                     </thead>
-    
+
                     <tbody class="divide-y divide-neutral-600">
                         {props.rendered_bodies.iter().map(|rendered_body| {
                             html! {

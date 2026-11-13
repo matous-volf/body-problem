@@ -1,11 +1,11 @@
 pub mod app;
-mod simulation_panel;
 mod body_canvas;
 mod body_table;
 mod body_table_row;
-mod simulation_controls;
 mod button;
+mod energy_sum_table;
+mod footer;
+mod simulation_controls;
+mod simulation_panel;
 mod trajectory_canvas;
 mod validated_input;
-mod footer;
-mod energy_sum_table;

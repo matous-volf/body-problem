@@ -1,7 +1,10 @@
 use gloo_utils::document;
-use web_sys::{Element, HtmlInputElement, InputEvent};
 use web_sys::wasm_bindgen::JsCast;
-use yew::{Callback, Classes, classes, function_component, html, Html, Properties, use_effect_with, use_node_ref, use_state};
+use web_sys::{Element, HtmlInputElement, InputEvent};
+use yew::{
+    classes, function_component, html, use_effect_with, use_node_ref, use_state, Callback, Classes,
+    Html, Properties,
+};
 
 #[derive(PartialEq, Properties)]
 pub struct ValidatedInputProps {
@@ -21,28 +24,30 @@ pub fn validated_input(props: &ValidatedInputProps) -> Html {
         let value = value.clone();
         let input_ref = input_ref.clone();
 
-        use_effect_with(
-            props.value.clone(),
-            move |value_new| {
-                if let (Some(input), Some(active_element)) = (input_ref.cast::<Element>(), document().active_element()) {
-                    let input: Element = input;
+        use_effect_with(props.value.clone(), move |value_new| {
+            if let (Some(input), Some(active_element)) =
+                (input_ref.cast::<Element>(), document().active_element())
+            {
+                let input: Element = input;
 
-                    if active_element == input {
-                        return;
-                    }
-
-                    value.set(value_new.clone());
+                if active_element == input {
+                    return;
                 }
-            },
-        );
+
+                value.set(value_new.clone());
+            }
+        });
     }
-    
+
     let on_blur = {
         let value_new = props.value.clone();
         let value = value.clone();
         props.on_input.reform(move |e: html::onblur::Event| {
             value.set(value_new.clone());
-            e.target().unwrap().unchecked_into::<HtmlInputElement>().value()
+            e.target()
+                .unwrap()
+                .unchecked_into::<HtmlInputElement>()
+                .value()
         })
     };
 

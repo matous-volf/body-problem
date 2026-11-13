@@ -9,7 +9,17 @@ pub(crate) struct Settings {
 }
 
 impl Settings {
-    pub const fn new(trajectory_duration: Duration, simulation_speed: f64, body_circle_radius: f64, scale_body_circles_with_mass: bool) -> Self {
-        Self { trajectory_duration, simulation_speed, body_circle_radius, scale_body_circles_with_mass }
+    pub const fn new(
+        trajectory_duration: Duration,
+        simulation_speed: f64,
+        body_circle_radius: f64,
+        scale_body_circles_with_mass: bool,
+    ) -> Self {
+        Self {
+            trajectory_duration,
+            simulation_speed,
+            body_circle_radius,
+            scale_body_circles_with_mass,
+        }
     }
 }

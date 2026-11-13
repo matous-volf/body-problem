@@ -2,6 +2,7 @@
 name = "body_problem"
 version = "0.1.0"
 edition = "2021"
+license = "MPL-2.0"
 
 [dependencies]
 nalgebra = { version = "0.33.0", features = ["serde-serialize"] }

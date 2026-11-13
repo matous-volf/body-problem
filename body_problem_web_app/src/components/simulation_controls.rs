@@ -1,8 +1,8 @@
 use std::time::Duration;
 
-use web_sys::{HtmlInputElement, InputEvent, MouseEvent};
 use web_sys::wasm_bindgen::JsCast;
-use yew::{Callback, function_component, Html, html, Properties, use_context};
+use web_sys::{HtmlInputElement, InputEvent, MouseEvent};
+use yew::{function_component, html, use_context, Callback, Html, Properties};
 
 use crate::components::button::Button;
 use crate::components::validated_input::ValidatedInput;

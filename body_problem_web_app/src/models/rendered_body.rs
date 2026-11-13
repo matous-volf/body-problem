@@ -10,6 +10,11 @@ pub(crate) struct RenderedBody {
 
 impl RenderedBody {
     pub const fn new(index: usize, body: Body, color: String) -> Self {
-        Self { index, body, potential_energy: 0f64, color }
+        Self {
+            index,
+            body,
+            potential_energy: 0f64,
+            color,
+        }
     }
 }

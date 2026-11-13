@@ -1,0 +1,26 @@
+---
+name: Rust check
+on: # yamllint disable-line rule:truthy
+  pull_request:
+    types: [opened, reopened, synchronize]
+permissions: {}
+jobs:
+  check:
+    name: Rust check
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Code checkout
+        uses: https://github.com/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Check
+        uses: https://codeberg.org/matous-volf/action-rust-check@edbbc37784feb131e8c6fa00f74411956644ed48 # v17.0.0
+        with:
+          check_advisories: false
+          lint_docs: false
+          run_tests: false
+          check_semver: false
+          check_msrv: false

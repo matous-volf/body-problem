@@ -2,7 +2,7 @@ services:
   web-server:
     build:
       dockerfile: body_problem_web_app/docker/web-server-dev/Dockerfile
-      context: ../
+      context: ..
     ports:
       - "8000:8000"
     volumes:

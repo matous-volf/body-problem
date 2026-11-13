@@ -2,6 +2,7 @@
 name = "body_problem_web_app"
 version = "0.1.0"
 edition = "2021"
+license = "AGPL-3.0-only"
 
 [dependencies]
 yew = { version = "0.21.0", features = ["csr"] }
@@ -9,8 +10,6 @@ web-sys = { version = "0.3.69", features = ["HtmlCanvasElement", "CanvasRenderin
 body_problem = { path = "../body_problem" }
 nalgebra = "0.33.0"
 yew-hooks = "0.3.2"
-log = "0.4.22"
-gloo-console = "0.3.0"
 serde_json = "1.0.120"
 gloo-utils = "0.2.0"
 yew-agent = "0.3.0"
