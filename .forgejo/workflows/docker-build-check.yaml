@@ -23,6 +23,6 @@ jobs:
           fetch-depth: 0
 
       - name: Check
-        uses: https://codeberg.org/matous-volf/action-docker-build-check@1745ffe2f9ef065bfef0892931ba7c121ee3cc3d # v5.0.0
+        uses: https://codeberg.org/matous-volf/action-docker-build-check@204993450505e1d908c43215e5ca992361323848 # v6.0.0
         with:
           compose_file: ${{ matrix.compose_file }}
