@@ -215,7 +215,7 @@ dependencies = [
  "async-std",
  "body_problem",
  "futures",
- "gloo-events 0.2.0",
+ "gloo-events 0.3.1",
  "gloo-utils 0.2.0",
  "nalgebra",
  "serde",
@@ -591,6 +591,16 @@ name = "gloo-events"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "27c26fb45f7c385ba980f5fa87ac677e363949e065a083722697ef1b2cc91e41"
+dependencies = [
+ "wasm-bindgen",
+ "web-sys",
+]
+
+[[package]]
+name = "gloo-events"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5d378d6dc490f9f6ea823f9eced8d2eb2bc410ce75e56f63e13f5ac9cc70b091"
 dependencies = [
  "wasm-bindgen",
  "web-sys",
