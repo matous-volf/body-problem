@@ -9,7 +9,7 @@ WORKDIR /srv/app/body_problem_web_app
 
 RUN trunk build --release
 
-FROM nginx/nginx-unprivileged:1.31.8-alpine3.24-slim@sha256:633f37ad70b9fd48d4da573db1ebc9111a9ad174e5178e83bd2ef45381fde5e2
+FROM nginx/nginx-unprivileged:1.31.8-alpine3.24-slim@sha256:b19233c62309c8e620732244f9d0d0008678854cb9c6c47898817e8dec93a9e3
 
 COPY ./body_problem_web_app/docker/web-server-prod/nginx.conf /etc/nginx/nginx.conf
 COPY ./body_problem_web_app/docker/web-server-prod/default.conf /etc/nginx/conf.d/default.conf
